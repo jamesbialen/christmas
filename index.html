@@ -3,94 +3,114 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Merry Christmas Surprise</title>
+<title>Christmas Greeting with Fireworks</title>
 <style>
-  body { margin: 0; overflow: hidden; background: white; font-family: Arial, sans-serif; }
-  #intro {
-    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-    display: flex; flex-direction: column; justify-content: center; align-items: center;
-    background: linear-gradient(to bottom, #0b1a2b, #1e3c5e);
-    z-index: 10;
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: #0b0b20;
+    font-family: 'Segoe UI', sans-serif;
   }
-  #surpriseBtn {
-    padding: 15px 30px; font-size: 1.2em; background: #c0392b; color: white;
-    border: none; border-radius: 25px; cursor: pointer;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  canvas {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
   }
-  #surpriseBtn:hover { background: #e74c3c; transform: scale(1.05); }
-  #scene { display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
-  .moon {
-    position: absolute; top: 10%; right: 10%; width: 120px; height: 120px;
-    background: #ffd700; border-radius: 50%; box-shadow: 0 0 40px #ffd700;
-    animation: glow 3s infinite alternate;
+  .card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, #ffcc66, #ff9933);
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.5);
+    z-index: 2;
+    text-align: center;
+    color: #fff;
+    max-width: 300px;
   }
-  @keyframes glow { from { box-shadow: 0 0 20px #ffd700; } to { box-shadow: 0 0 60px #ffd700; } }
-  .snowflake {
-    position: absolute; top: -10px; color: white; font-size: 1em;
-    animation: fall linear infinite;
+  .card h1 {
+    margin: 0 0 10px;
+    font-size: 28px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
   }
-  @keyframes fall { to { transform: translateY(110vh); } }
-  h1 {
-    position: absolute; top: 40%; width: 100%; text-align: center;
-    color: #fff; font-size: 3em; text-shadow: 0 0 10px #c0392b;
+  .card p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.4;
   }
 </style>
 </head>
 <body>
-<div id="intro">
-  <h1>🎄 Merry Christmas Surprise 🎄</h1>
-  <button id="surpriseBtn">Click Here!</button>
-</div>
-<div id="scene">
-  <div class="moon"></div>
-  <h1></h1>
-  <p><center>🎄✨ **MERRY CHRISTMAS EVE TO EVERYONE!** ✨🎄<br>
-
-As we celebrate this beautiful and meaningful Christmas Eve,<br> I want to take this opportunity to send my warmest greetings and heartfelt wishes to my dear family, <br>wonderful friends, and valued colleagues.<br>
-
-Christmas is more than just a season of gifts,<br> decorations, delicious food, and joyful celebrations.<br> It is a special time to remember the importance of love, kindness, forgiveness, gratitude, <br>and togetherness. It reminds us to appreciate the people who have become part of our journey, those who have shared our happiness, supported us through difficult moments, encouraged us when things became challenging, and made our days brighter in their own simple ways.
-
-To my **family**, thank you for being my source of strength, love, and inspiration.<br> No matter what challenges we have faced throughout the year, having people who genuinely <br>care makes every struggle easier to overcome. May our home always be filled with peace, understanding, good health, endless blessings, and unconditional love.
-
-To my **dear friends**, thank you for the laughter, beautiful memories, encouragement, and genuine friendship. <br>Life becomes more meaningful because of the people who choose to stay, share experiences, celebrate our achievements, and stand beside us during difficult times. May our friendship continue to grow, and may we create more wonderful memories together in the coming year.
-
-To my **colleagues and everyone I have had the opportunity to work with**, <br>thank you for the cooperation, patience, teamwork, shared experiences, and lessons throughout the year.<br> Every challenge, accomplishment, and experience has reminded me that success becomes more meaningful when shared with people who work together with dedication and understanding. May we continue to inspire one another and achieve greater things in the year ahead.
-
-As we welcome this Christmas celebration, let us also remember those who may be experiencing difficulties,<br> those who are far away from their loved ones, and those who are silently facing challenges.<br> May this season bring comfort to their hearts, strength to their spirits, and hope for brighter days ahead.
-
-Let us leave behind the disappointments, worries, misunderstandings, and hardships of the past. <br>Instead, let us carry forward the lessons, blessings, beautiful memories, <br>and experiences that have helped us become stronger and wiser.
-
-May the coming year bring us new opportunities, answered prayers, <br>good health, financial stability, success in our endeavors, peaceful hearts, and countless reasons to be thankful. <br>May God continue to guide our decisions, protect our families, bless our work, and lead us toward a future filled with hope and purpose.
-
-Tonight, may every home be filled with laughter, every heart with peace, every family with love, <br>and every soul with gratitude. May we never forget that the greatest gifts in life are not <br>always found under the Christmas tree, but in the people who make our lives meaningful and in the blessings we sometimes take for granted.
-
-**May the true spirit of Christmas live in our hearts not only tonight but throughout the entire year.**<br>
-
-From my heart, I wish everyone a **MERRY CHRISTMAS AND A BLESSED CHRISTMAS EVE!** May your celebrations be joyful, your homes be peaceful,<br> your hearts be grateful, and your lives be <br>surrounded by love and countless blessings.
-
-Stay safe, stay healthy, keep spreading kindness, and never stop being a blessing to others.<br>
-
-**GOD BLESS US ALL!** ❤️🎄✨</center></p>
+<canvas id="fireworks"></canvas>
+<div class="card">
+  <h1>Merry Christmas!</h1>
+  <p>🎄❤️ Merry Christmas 
+    <br> my friend! May your night be filled with happiness, 
+    love, laughter, and countless blessings. <br>Thank you for 
+    being part of my journey and for all the memories, friendship, and good
+     moments we have shared.<br>
+      May God bless you and your family with good health, peace, 
+      success, and more reasons to smile. <br>Whatever challenges this year 
+      has brought, may Christmas remind you that brighter days are ahead. <br>
+      Enjoy this special evening with your loved ones.<br>
+       Stay safe, stay blessed, and keep spreading positivity.<br>
+     **Merry Christmas and God bless you always!** 🎁✨</p>
 </div>
 
 <script>
-document.getElementById('surpriseBtn').addEventListener('click', function(){
-  document.getElementById('intro').style.display = 'none';
-  document.getElementById('scene').style.display = 'block';
-  createSnow();
-  // Optional: play music here if you have a file
-});
+const canvas = document.getElementById('fireworks');
+const ctx = canvas.getContext('2d');
+let width = canvas.width = window.innerWidth;
+let height = canvas.height = window.innerHeight;
 
-function createSnow(){
-  for(let i=0; i<50; i++){
-    let flake = document.createElement('div');
-    flake.className = 'snowflake';
-    flake.style.left = Math.random()*100 + '%';
-    flake.style.animationDuration = (Math.random()*3 + 2) + 's';
-    flake.style.opacity = Math.random();
-    document.getElementById('scene').appendChild(flake);
+let particles = [];
+
+function random(min, max) {
+  return Math.random() * (max - min) + min;
+}
+
+function createFirework(x, y) {
+  const particleCount = 50;
+  for (let i = 0; i < particleCount; i++) {
+    particles.push({
+      x: x,
+      y: y,
+      vx: random(-5, 5),
+      vy: random(-5, 5),
+      life: 100,
+      color: `hsl(${random(0,360)},100%,50%)`
+    });
   }
 }
+
+function animate() {
+  ctx.clearRect(0, 0, width, height);
+  // occasional new firework
+  if (Math.random() < 0.02) {
+    createFirework(random(50, width-50), random(50, height/2));
+  }
+
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.life--;
+    p.vy += 0.1; // gravity
+    ctx.globalAlpha = p.life / 100;
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+    ctx.fill();
+    if (p.life <= 0) particles.splice(i, 1);
+  }
+  requestAnimationFrame(animate);
+}
+
+animate();
 </script>
 </body>
 </html>
